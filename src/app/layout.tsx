@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { SmoothScroll } from '@/components/SmoothScroll';
+import { SmoothScrollGate } from '@/components/SmoothScrollGate';
 import { site } from '@/lib/site';
 import { siteUrl } from '@/lib/url';
 import './globals.css';
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
-        <SmoothScroll />
+        <SmoothScrollGate />
         <Header />
         {children}
         <Footer />

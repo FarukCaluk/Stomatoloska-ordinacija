@@ -5,6 +5,7 @@ import { ReactLenis, useLenis, type LenisRef } from 'lenis/react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { smooth } from '@/lib/smooth';
 
 export function SmoothScroll() {
   const ref = useRef<LenisRef>(null);
@@ -15,10 +16,14 @@ export function SmoothScroll() {
 
   // One clock for Lenis and GSAP, so pinned/scrubbed sections never lag the scroll.
   useEffect(() => {
+    smooth.lenis = ref.current?.lenis ?? null;
     const update = (time: number) => ref.current?.lenis?.raf(time * 1000);
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
-    return () => gsap.ticker.remove(update);
+    return () => {
+      gsap.ticker.remove(update);
+      smooth.lenis = null;
+    };
   }, []);
 
   useLenis(ScrollTrigger.update);

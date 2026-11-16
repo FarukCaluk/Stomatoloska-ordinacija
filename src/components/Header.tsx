@@ -3,11 +3,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useLenis } from 'lenis/react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import logo from '@/assets/img/logo.png';
 import { hours } from '@/lib/hours';
 import { nav, site } from '@/lib/site';
+import { smooth } from '@/lib/smooth';
 
 export function Header() {
   const pathname = usePathname();
@@ -15,21 +15,33 @@ export function Header() {
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
 
-  const lenis = useLenis(({ scroll, direction }) => {
-    setSolid(scroll > 40);
-    setHidden(direction === 1 && scroll > 240);
-  });
+  // Native scroll events: Lenis (desktop only) moves the real window scroll, so this works with or without it.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > 40);
+      setHidden(y > last && y > 240);
+      last = y;
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
-    lenis?.stop();
+    smooth.lenis?.stop();
+    const root = document.documentElement;
+    root.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
     return () => {
-      lenis?.start();
+      smooth.lenis?.start();
+      root.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
-  }, [open, lenis]);
+  }, [open]);
 
   const close = () => setOpen(false);
 
@@ -56,13 +68,13 @@ export function Header() {
               // Already home: a same-page link does nothing, so take the visitor back to the top.
               if (pathname === '/') {
                 e.preventDefault();
-                if (lenis) lenis.scrollTo(0);
+                if (smooth.lenis) smooth.lenis.scrollTo(0);
                 else window.scrollTo({ top: 0, behavior: 'smooth' });
               }
             }}
             className="shrink-0"
           >
-            <Image src={logo} alt="Dr. Karić stomatološka ordinacija" className="h-10 w-auto sm:h-11" sizes="140px" loading="eager" />
+            <Image src={logo} alt="Dr. Karić stomatološka ordinacija" className="h-10 w-auto sm:h-11" sizes="140px" loading="eager" fetchPriority="high" />
           </Link>
 
           <nav aria-label="Glavna navigacija" className="hidden items-center gap-6 text-[0.95rem] lg:flex xl:gap-9">
