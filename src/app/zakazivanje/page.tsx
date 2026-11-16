@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AppointmentForm } from '@/components/AppointmentForm';
 import { OpenStatus } from '@/components/OpenStatus';
 import { PageHero } from '@/components/PageHero';
+import { hours } from '@/lib/hours';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -29,7 +30,11 @@ export default function ZakazivanjePage() {
           </div>
           <div className="border-t border-line pt-8 text-lg">
             <p className="eyebrow mb-3">Radno vrijeme</p>
-            <p>Ponedjeljak - petak, 09:00 - 17:00</p>
+            {hours.map((h) => (
+              <p key={h.days}>
+                {h.days}: {h.time}
+              </p>
+            ))}
             <OpenStatus className="mt-2 text-base text-muted" />
           </div>
           <div className="border-t border-line pt-8 text-lg">

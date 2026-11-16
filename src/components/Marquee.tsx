@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useRef } from 'react';
-import tooth from '@/assets/img/tooth-gold.png';
+import logo from '@/assets/img/logo.png';
 import { gsap, NO_REDUCE, ScrollTrigger, useGSAP } from '@/lib/gsap';
 
 /** Endless band of service names; scrolling the page pushes it faster. */
@@ -12,13 +12,13 @@ export function Marquee({ items }: { items: string[] }) {
   useGSAP(
     () => {
       gsap.matchMedia().add(NO_REDUCE, () => {
-        const loop = gsap.to('.marquee-track', { xPercent: -50, ease: 'none', duration: 42, repeat: -1 });
+        const loop = gsap.to('.marquee-track', { xPercent: -50, ease: 'none', duration: 70, repeat: -1 });
         ScrollTrigger.create({
           trigger: root.current,
           start: 'top bottom',
           end: 'bottom top',
           onUpdate: (self) => {
-            const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 300, 6);
+            const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 600, 3);
             gsap.to(loop, { timeScale: boost, duration: 0.2, overwrite: true });
             gsap.to(loop, { timeScale: 1, duration: 1.4, delay: 0.25 });
           },
@@ -30,10 +30,10 @@ export function Marquee({ items }: { items: string[] }) {
 
   const row = (copy: number) => (
     <div className="flex shrink-0 items-center" aria-hidden={copy > 0 || undefined}>
-      {items.map((word, i) => (
+      {items.map((word) => (
         <span key={`${copy}-${word}`} className="flex items-center">
-          <span className={`type-display px-[0.35em] ${i % 2 ? 'type-outline' : ''}`}>{word}</span>
-          <Image src={tooth} alt="" className="h-[0.62em] w-auto" sizes="60px" />
+          <span className="type-display type-outline px-[0.45em]">{word}</span>
+          <Image src={logo} alt="" className="h-[1.2em] w-auto" sizes="(min-width: 1024px) 320px, 160px" />
         </span>
       ))}
     </div>

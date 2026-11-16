@@ -11,6 +11,7 @@ import { ScrubText } from '@/components/ScrubText';
 import { AnatomySection } from '@/components/AnatomySection';
 import { HeroTooth } from '@/components/three/HeroTooth';
 import { PostCard } from '@/components/PostCard';
+import { hours } from '@/lib/hours';
 import { posts } from '@/lib/posts';
 import { FREE, priceGroups, rowLabel } from '@/lib/prices';
 import { results } from '@/lib/results';
@@ -46,11 +47,12 @@ const keyPrices = [
   .map((label) => priceGroups.flatMap((g) => g.rows).find((r) => rowLabel(r) === label)!)
   .filter(Boolean);
 
+// Every cell reads the same way: a small label on top, the value under it.
 const facts = [
-  { big: '5,0', small: 'Ocjena na Googleu' },
-  { big: '0 KM', small: 'Prvi pregled i savjet' },
-  { big: '09 - 17', small: 'Ponedjeljak do petak' },
-  { big: 'Kakanj', small: 'Branilaca 3' },
+  { label: 'Ocjena na Googleu', lines: ['5,0 ★', '9 recenzija'] },
+  { label: 'Prvi pregled', lines: ['Besplatan', 'Pregled i savjet'] },
+  { label: 'Adresa', lines: ['Branilaca 3', '72240 Kakanj'], wide: true },
+  { label: 'Radno vrijeme', lines: hours.map((h) => `${h.days}: ${h.time}`), wide: true },
 ];
 
 export default function Home() {
@@ -64,11 +66,11 @@ export default function Home() {
         <HeroTooth className="hidden lg:absolute lg:inset-y-0 lg:left-[38%] lg:right-[-12%] lg:top-0 lg:block" />
 
         {/* Phones: plain document flow with fixed sizes, so nothing jumps when the browser bar hides */}
-        <div className="shell relative flex flex-col pb-14 pt-24 lg:min-h-[100svh] lg:justify-end lg:pb-14 lg:pt-32">
+        <div className="shell relative flex flex-col pb-14 pt-24 lg:min-h-[100svh] lg:justify-center lg:pb-14 lg:pt-28">
           <p className="eyebrow hero-fade text-center lg:text-left">Stomatološka ordinacija, Kakanj</p>
           <h1
             id="hero-title"
-            className="type-display lines-hero mt-4 text-center text-[clamp(2.5rem,10.6vw,12rem)] lg:mt-6 lg:text-left lg:mix-blend-difference"
+            className="type-display lines-hero mt-4 text-center text-[clamp(2.5rem,10.6vw,12rem)] lg:mt-6 lg:text-left lg:text-[min(7.4vw,8.5rem)] lg:[font-stretch:100%]"
           >
             <Lines lines={['Osmijeh', 'koji traje.']} />
           </h1>
@@ -106,9 +108,15 @@ export default function Home() {
       <section aria-label="Ukratko" className="shell">
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line lg:grid-cols-4">
           {facts.map((f) => (
-            <div key={f.small} className="flex flex-col-reverse bg-bg p-5 sm:p-8">
-              <dt className="mt-2 text-muted">{f.small}</dt>
-              <dd className="type-display text-[clamp(1.25rem,2.6vw,2.6rem)]">{f.big}</dd>
+            <div key={f.label} className={`bg-bg p-5 sm:p-8 ${f.wide ? 'max-lg:col-span-2' : ''}`}>
+              <dt className="eyebrow">{f.label}</dt>
+              <dd className="mt-4 grid gap-1 text-[0.95rem] font-semibold leading-snug sm:text-lg">
+                {f.lines.map((line, i) => (
+                  <span key={line} className={i && f.label !== 'Radno vrijeme' ? 'font-normal text-muted' : ''}>
+                    {line}
+                  </span>
+                ))}
+              </dd>
             </div>
           ))}
         </dl>
@@ -152,14 +160,14 @@ export default function Home() {
         <CompareSlider result={results[0]} />
       </section>
 
-      <section className="shell mt-[clamp(6rem,14vw,12rem)] grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20" aria-labelledby="tim-title">
-        {/* The whole photo at its own shape, centred against the text beside it. */}
+      <section className="shell mt-[clamp(6rem,14vw,12rem)] grid items-start gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20" aria-labelledby="tim-title">
+        {/* The whole photo at its own shape, its top level with the heading; it stays in view while the text scrolls. */}
         <Image
           src={pregled}
           alt="Dr. Edina Karić pregleda pacijenticu u ordinaciji"
           sizes="(min-width: 1024px) 45vw, 100vw"
           placeholder="blur"
-          className="h-auto w-full rounded-[1.75rem] border border-line"
+          className="h-auto w-full rounded-[1.75rem] border border-line lg:sticky lg:top-28"
         />
         <div>
           <Reveal>
@@ -173,8 +181,8 @@ export default function Home() {
               Spoj stručnosti, predanosti i iskrene brige za pacijente.
             </p>
             <p className="mt-6 max-w-[44ch] text-lg text-muted">
-              Uz sestru Aldijanu brine o svakom pacijentu smireno, ljubazno i bez žurbe, od prvog pregleda do
-              završnog rada.
+              Zajedno sa stomatološkom sestrom Aldijanom brine o svakom pacijentu smireno, ljubazno i bez žurbe, od
+              prvog pregleda do završnog rada.
             </p>
             <ul className="mt-8 grid gap-3 border-t border-line pt-8">
               {credentials.map((c) => (

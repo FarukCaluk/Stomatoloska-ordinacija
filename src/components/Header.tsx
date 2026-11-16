@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLenis } from 'lenis/react';
 import { useEffect, useState, type CSSProperties } from 'react';
-import logo from '@/assets/img/logo-light.png';
+import logo from '@/assets/img/logo.png';
+import { hours } from '@/lib/hours';
 import { nav, site } from '@/lib/site';
 
 export function Header() {
@@ -120,9 +121,12 @@ export function Header() {
           ))}
         </nav>
         <p className="mt-8 text-sm text-muted">
-          {site.address.street}, {site.address.city}
-          <br />
-          Ponedjeljak - petak, 09:00 - 17:00
+          {site.address.full}
+          {hours.map((h) => (
+            <span key={h.days} className="block">
+              {h.days}: {h.time}
+            </span>
+          ))}
         </p>
         <div className="mt-auto grid gap-3">
           <Link href="/zakazivanje" onClick={close} className="btn btn-gold w-full">

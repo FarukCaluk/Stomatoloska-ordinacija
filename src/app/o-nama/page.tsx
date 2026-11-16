@@ -18,11 +18,11 @@ import { Reveal } from '@/components/Reveal';
 export const metadata: Metadata = {
   alternates: { canonical: '/o-nama' },
   title: 'O nama',
-  description: 'Upoznajte Dr. Edinu Karić, sestru Aldijanu i prostor stomatološke ordinacije u Kaknju.',
+  description: 'Upoznajte Dr. Edinu Karić, stomatološku sestru Aldijanu i prostor stomatološke ordinacije u Kaknju.',
 };
 
 const space = [
-  { src: ulaz, alt: 'Ulaz u ordinaciju sa natpisom Dr. Karić, Branilaca 3', caption: 'Ulaz, Branilaca 3' },
+  { src: ulaz, alt: 'Ulaz u ordinaciju sa natpisom Dr. Karić, Branilaca 3', caption: 'Ulaz, Branilaca 3, 72240 Kakanj' },
   { src: hodnik, alt: 'Hodnik ordinacije sa staklenim vratima i recepcijom', caption: 'Hodnik i recepcija' },
   { src: ordinacija1, alt: 'Ordinacija 1 sa stomatološkom stolicom i dugim radnim pultom', caption: 'Ordinacija 1' },
   { src: ordinacija2, alt: 'Ordinacija 2 sa stomatološkom stolicom ispred mramornog zida', caption: 'Ordinacija 2' },
@@ -36,6 +36,7 @@ export default function ONamaPage() {
     <main id="sadrzaj">
       <PageHero
         title={['O nama']}
+        narrow
         lead="Pružamo sveobuhvatnu i profesionalnu dentalnu zaštitu s naglaskom na udobnost i zadovoljstvo pacijenata. Posvećeni smo individualnom pristupu i kvalitetnoj komunikaciji."
       />
 
@@ -91,7 +92,7 @@ export default function ONamaPage() {
       >
         <Image
           src={timZajedno}
-          alt="Dr. Edina Karić i sestra Aldijana nasmijane u hodniku ordinacije"
+          alt="Dr. Edina Karić i stomatološka sestra Aldijana nasmijane u hodniku ordinacije"
           sizes="(min-width: 1024px) 50vw, 100vw"
           placeholder="blur"
           className="h-auto w-full rounded-[1.75rem] border border-line lg:col-span-6"

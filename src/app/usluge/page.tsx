@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import ordinacija1 from '@/assets/img/ordinacija-1.jpg';
 import { Lines } from '@/components/Lines';
 import { PageHero } from '@/components/PageHero';
 import { Reveal } from '@/components/Reveal';
@@ -33,18 +31,7 @@ export default function UslugePage() {
         lead="Od redovne kontrole do potpuno novog osmijeha. Svaki plan liječenja pravimo tek nakon pregleda i razgovora s vama."
       />
 
-      <div className="shell">
-        <Image
-          src={ordinacija1}
-          alt="Ordinacija 1 sa stomatološkom stolicom i radnim pultom"
-          sizes="(min-width: 1152px) 72rem, 100vw"
-          preload
-          placeholder="blur"
-          className="mx-auto h-auto w-full max-w-[min(100%,calc(70svh*1.5))] rounded-[1.75rem] border border-line"
-        />
-      </div>
-
-      <section className="shell mt-[clamp(4rem,10vw,9rem)]" aria-label="Pregled usluga">
+      <section className="shell" aria-label="Pregled usluga">
         <ScrollyServices services={services} />
       </section>
 

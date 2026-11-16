@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import logo from '@/assets/img/logo-light.png';
+import logo from '@/assets/img/logo.png';
+import { hours } from '@/lib/hours';
 import { nav, site } from '@/lib/site';
 import { HideOn } from './HideOn';
 import { Lines } from './Lines';
@@ -35,8 +36,8 @@ export function Footer() {
 
       <div className="shell grid gap-10 border-t border-line py-14 text-[0.95rem] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Image src={logo} alt="Dr. Karić stomatološka ordinacija" className="h-12 w-auto" sizes="160px" />
-          <p className="mt-5 max-w-[30ch] text-muted">
+          <p className="eyebrow mb-4">Ordinacija</p>
+          <p className="max-w-[30ch] text-muted">
             Stomatološka ordinacija u Kaknju. Individualan pristup i iskrena briga za svaki osmijeh.
           </p>
         </div>
@@ -53,11 +54,13 @@ export function Footer() {
         </div>
         <div>
           <p className="eyebrow mb-4">Radno vrijeme</p>
-          <p>
-            Ponedjeljak - petak
-            <br />
-            09:00 - 17:00
-          </p>
+          {hours.map((h) => (
+            <p key={h.days} className="mb-2">
+              {h.days}
+              <br />
+              {h.time}
+            </p>
+          ))}
           <OpenStatus className="mt-2 text-muted" />
         </div>
         <div>
@@ -92,12 +95,14 @@ export function Footer() {
         </nav>
       </div>
 
-      <p
-        aria-hidden
-        className="type-display type-outline pointer-events-none select-none whitespace-nowrap pb-[2vw] text-center text-[14.6vw] leading-[0.8] [--stroke:rgb(201_163_92/0.35)]"
-      >
-        Dr. Karić
-      </p>
+      <div className="shell flex justify-center pb-[clamp(2.5rem,5vw,4rem)] pt-[clamp(1rem,3vw,2rem)]">
+        <Image
+          src={logo}
+          alt="Dr. Karić stomatološka ordinacija"
+          sizes="(min-width: 1024px) 56rem, 90vw"
+          className="h-auto w-[min(90vw,56rem)]"
+        />
+      </div>
     </footer>
   );
 }

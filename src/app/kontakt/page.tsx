@@ -4,12 +4,13 @@ import ulaz from '@/assets/img/ulaz.jpg';
 import { OpenStatus } from '@/components/OpenStatus';
 import { PageHero } from '@/components/PageHero';
 import Image from 'next/image';
+import { hours } from '@/lib/hours';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/kontakt' },
   title: 'Kontakt',
-  description: 'Branilaca 3, 72240 Kakanj. Telefon 061 608 483. Radno vrijeme ponedjeljak do petak od 09:00 do 17:00.',
+  description: 'Branilaca 3, 72240 Kakanj. Telefon 061 608 483. Radno vrijeme: ponedjeljak, srijeda i petak 09:00 - 16:00, utorak i četvrtak 09:00 - 20:00.',
 };
 
 export default function KontaktPage() {
@@ -50,8 +51,11 @@ export default function KontaktPage() {
             <div>
               <dt className="eyebrow mb-3">Radno vrijeme</dt>
               <dd>
-                Ponedjeljak - petak, 09:00 - 17:00
-                <br />
+                {hours.map((h) => (
+                  <span key={h.days} className="block">
+                    {h.days}: {h.time}
+                  </span>
+                ))}
                 <span className="text-muted">Subota i nedjelja zatvoreno</span>
                 <OpenStatus className="mt-2 flex text-base text-muted" />
               </dd>
@@ -90,7 +94,7 @@ export default function KontaktPage() {
             placeholder="blur"
             className="h-auto w-full rounded-[1.75rem] border border-line"
           />
-          <figcaption className="mt-5 text-muted">Ulaz u ordinaciju, Branilaca 3, Kakanj.</figcaption>
+          <figcaption className="mt-5 text-muted">Ulaz u ordinaciju, {site.address.full}.</figcaption>
         </figure>
       </section>
     </main>

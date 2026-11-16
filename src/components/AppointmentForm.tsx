@@ -80,7 +80,7 @@ export function AppointmentForm() {
         </div>
         <div>
           <label htmlFor="dio-dana" className={label}>Dio dana</label>
-          <Select id="dio-dana" name="Dio dana" options={['Bilo kada', 'Prijepodne (09 - 13 h)', 'Poslijepodne (13 - 17 h)']} />
+          <Select id="dio-dana" name="Dio dana" options={['Bilo kada', 'Prijepodne (09 - 13 h)', 'Poslijepodne (13 - 16 h)', 'Navečer, utorak i četvrtak (16 - 20 h)']} />
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="poruka" className={label}>Poruka (opcionalno)</label>

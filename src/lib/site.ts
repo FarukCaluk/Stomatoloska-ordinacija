@@ -8,7 +8,7 @@ import rezultatProtetika from '@/assets/img/rezultat-protetika.jpg';
 export const site = {
   name: 'Stomatološka ordinacija Dr. Karić',
   phone: { display: '061 608 483', href: 'tel:+38761608483' },
-  address: { street: 'Branilaca 3', city: 'Kakanj', zip: '72240' },
+  address: { street: 'Branilaca 3', city: 'Kakanj', zip: '72240', full: 'Branilaca 3, 72240 Kakanj' },
   directions: 'https://www.google.com/maps/dir/?api=1&destination=Branilaca+3,+72240+Kakanj',
   reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Stomatoloska+ordinacija+Dr.Karic+Branilaca+3+Kakanj',
   mapEmbed: 'https://maps.google.com/maps?q=Branilaca%203%2C%2072240%20Kakanj&z=16&output=embed',
