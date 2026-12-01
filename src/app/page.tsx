@@ -13,7 +13,6 @@ import { HeroTooth } from '@/components/three/HeroTooth';
 import { PostCard } from '@/components/PostCard';
 import { hours } from '@/lib/hours';
 import { posts } from '@/lib/posts';
-import { FREE, priceGroups, rowLabel } from '@/lib/prices';
 import { results } from '@/lib/results';
 import { reviews, site } from '@/lib/site';
 
@@ -36,16 +35,6 @@ const credentials = [
   'Autorica stručnog teksta u časopisu dentBiH',
   'Učesnica brojnih stomatoloških kongresa i kurseva',
 ];
-
-// A few anchor prices for the teaser; the full list lives on /cijene.
-const keyPrices = [
-  'Prvi pregled i savjetovanje',
-  'Uklanjanje kamenca i poliranje, oba zubna luka',
-  'Kompozitni ispun, jednopovršinski',
-  'Bezmetalna / cirkonij navlaka',
-]
-  .map((label) => priceGroups.flatMap((g) => g.rows).find((r) => rowLabel(r) === label)!)
-  .filter(Boolean);
 
 // Every cell reads the same way: a small label on top, the value under it.
 const facts = [
@@ -233,40 +222,6 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
-
-      <section className="shell grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20" aria-labelledby="cijene-title">
-        <div>
-          <Reveal>
-            <h2 id="cijene-title" className="type-display text-[clamp(2rem,5.6vw,6rem)]">
-              <Lines lines={['Bez', <span key="g" className="text-gold">iznenađenja.</span>]} />
-            </h2>
-          </Reveal>
-          <Reveal className="fade" delay={0.15}>
-            <p className="mt-6 max-w-[40ch] text-lg text-muted">
-              Naše cijene su javne, a plan liječenja i cijenu svakog koraka dobijete na besplatnom prvom pregledu, prije nego
-              što bilo šta počne.
-            </p>
-            <Link href="/cijene" className="btn btn-ghost mt-8">
-              Cijeli cjenovnik
-            </Link>
-          </Reveal>
-        </div>
-        <Reveal className="fade">
-          <dl className="divide-y divide-line rounded-[1.75rem] border border-line bg-panel px-6 py-2 sm:px-8">
-            {keyPrices.map((row) => (
-              <div key={rowLabel(row)} className="flex items-baseline justify-between gap-6 py-5">
-                <dt>
-                  {row.name}
-                  {row.note && <span className="mt-0.5 block text-sm text-muted">{row.note}</span>}
-                </dt>
-                <dd className={`shrink-0 font-semibold tabular-nums ${row.price === FREE ? 'text-gold' : ''}`}>
-                  {row.price}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
       </section>
 
       <section className="shell py-[clamp(6rem,14vw,12rem)]" aria-labelledby="savjeti-title">
