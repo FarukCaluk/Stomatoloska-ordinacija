@@ -107,7 +107,7 @@ const WEEKDAYS = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', '
 const MONTHS_GEN = ['januara', 'februara', 'marta', 'aprila', 'maja', 'juna', 'jula', 'augusta', 'septembra', 'oktobra', 'novembra', 'decembra'];
 const iso = (d: Date) => d.toLocaleDateString('en-CA');
 // Own formatting: not every browser ships Bosnian locale data.
-const pretty = (d: Date) => `${WEEKDAYS[d.getDay()]}, ${d.getDate()}. ${MONTHS_GEN[d.getMonth()]}`;
+export const pretty = (d: Date) => `${WEEKDAYS[d.getDay()]}, ${d.getDate()}. ${MONTHS_GEN[d.getMonth()]}`;
 
 /** Calendar for the preferred date: only working days from today on can be picked. */
 export function DatePicker({ id, name, describedBy }: { id: string; name: string; describedBy?: string }) {

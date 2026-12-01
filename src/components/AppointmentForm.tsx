@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { DatePicker, Select } from './FormPickers';
+import { DatePicker, pretty, Select } from './FormPickers';
 import { services, site } from '@/lib/site';
 
 type State = 'idle' | 'sending' | 'ok' | 'error';
@@ -9,6 +9,18 @@ type State = 'idle' | 'sending' | 'ok' | 'error';
 const field =
   'w-full rounded-xl border border-ink/20 bg-bg px-4 py-3.5 text-base text-ink transition-colors hover:border-ink/40 focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-gold user-invalid:border-[#e5534b]';
 const label = 'mb-2 block text-[0.95rem] font-medium';
+
+// Each request gets its own subject (patient and preferred day), so Gmail shows one row per request
+// instead of stacking them all in one conversation. Replies go straight to the patient's email.
+function withSubject(data: Record<string, string>) {
+  const day = data['Željeni datum'];
+  const when = day ? `, ${pretty(new Date(`${day}T12:00`))}` : '';
+  return {
+    ...data,
+    _subject: `Zahtjev za termin: ${data['Ime i prezime'].trim()}${when}`,
+    ...(data.Email ? { _replyto: data.Email } : {}),
+  };
+}
 
 /** Appointment request. Sent through FormSubmit (AJAX), plain POST when JS is off. */
 export function AppointmentForm() {
@@ -22,7 +34,7 @@ export function AppointmentForm() {
       const res = await fetch(site.formAction.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify(withSubject(Object.fromEntries(new FormData(form)) as Record<string, string>)),
       });
       const data = await res.json();
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
