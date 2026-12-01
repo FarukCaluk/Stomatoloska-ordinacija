@@ -71,10 +71,14 @@ export function CompareSlider({
         {half(0, '')}
       </div>
 
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-[var(--pos)] w-0.5 -translate-x-1/2 bg-ink">
-        <span className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-lg font-bold text-bg shadow-[0_10px_40px_rgb(0_0_0/0.45)]">
-          ‹ ›
-        </span>
+      {/* Moved with a transform, not `left`: the sweep then costs no layout and is no layout shift.
+          The wrapper is as wide as the slider, so translating it by --pos lands the line at --pos. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ translate: 'var(--pos) 0' }}>
+        <div className="absolute inset-y-0 left-0 w-0.5 -translate-x-1/2 bg-ink">
+          <span className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-lg font-bold text-bg shadow-[0_10px_40px_rgb(0_0_0/0.45)]">
+            ‹ ›
+          </span>
+        </div>
       </div>
       <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-bg/70 px-3 py-1 text-sm font-semibold backdrop-blur">
         Prije
