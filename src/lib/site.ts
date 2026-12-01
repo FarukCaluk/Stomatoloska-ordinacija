@@ -15,7 +15,7 @@ export const site = {
   instagram: 'https://www.instagram.com/dr.karic_dent/',
   facebook: 'https://www.facebook.com/p/Stomatolo%C5%A1ka-Ordinacija-DrKari%C4%87-61570159838460/',
   // FormSubmit forwards appointment requests to this inbox
-  formAction: 'https://formsubmit.co/farukcaluk725@gmail.com',
+  formAction: 'https://formsubmit.co/farukcaluk12@gmail.com',
 };
 
 export const nav = [
